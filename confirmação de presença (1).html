@@ -1,0 +1,264 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .page {
+    min-height: 100vh;
+    background: #f5f0e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: #faf7f2;
+    border: 0.5px solid #d4c4a8;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-header {
+    background: #fff9f0;
+    padding: 3rem 2.5rem 2rem;
+    text-align: center;
+    border-bottom: 0.5px solid #e0d0b4;
+    position: relative;
+  }
+
+  .ornament {
+    color: #a07840;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: #2c1f0e;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 300;
+    color: #9a7a50;
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1.5rem 2.5rem;
+    justify-content: center;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: #ddd0b8;
+    max-width: 80px;
+  }
+
+  .divider-diamond {
+    width: 6px;
+    height: 6px;
+    background: #b8903c;
+    transform: rotate(45deg);
+  }
+
+  .info-section {
+    padding: 0 2.5rem 1.5rem;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid #ede3d0;
+  }
+
+  .info-item:last-child { border-bottom: none; }
+
+  .info-icon {
+    width: 32px;
+    height: 32px;
+    border: 0.5px solid #d4c4a8;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff9f0;
+  }
+
+  .info-icon i { font-size: 15px; color: #b8903c; }
+
+  .info-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bba880;
+    font-weight: 400;
+    margin-bottom: 3px;
+  }
+
+  .info-value {
+    font-size: 14px;
+    color: #5a4428;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .rsvp-section {
+    padding: 1.5rem 2.5rem 2.5rem;
+    border-top: 0.5px solid #e0d0b4;
+    background: #fff9f0;
+    text-align: center;
+  }
+
+  .rsvp-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #bba880;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .rsvp-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #a07840;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  .deadline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f5ede0;
+    border: 0.5px solid #d4c4a8;
+    border-radius: 2px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: #8a6030;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .deadline i { font-size: 14px; color: #b8903c; }
+
+  .btn-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 2rem;
+    background: transparent;
+    border: 0.5px solid #b8903c;
+    border-radius: 2px;
+    color: #b8903c;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .btn-confirm:hover { background: #b8903c; color: #fff9f0; }
+
+  .corner-ornament {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    opacity: 0.5;
+  }
+
+  .corner-tl { top: 14px; left: 14px; border-top: 0.5px solid #b8903c; border-left: 0.5px solid #b8903c; }
+  .corner-tr { top: 14px; right: 14px; border-top: 0.5px solid #b8903c; border-right: 0.5px solid #b8903c; }
+  .corner-bl { bottom: 14px; left: 14px; border-bottom: 0.5px solid #b8903c; border-left: 0.5px solid #b8903c; }
+  .corner-br { bottom: 14px; right: 14px; border-bottom: 0.5px solid #b8903c; border-right: 0.5px solid #b8903c; }
+</style>
+
+<div class="page">
+  <div class="card">
+    <div class="card-header">
+      <div class="corner-ornament corner-tl"></div>
+      <div class="corner-ornament corner-tr"></div>
+      <div class="corner-ornament corner-bl"></div>
+      <div class="corner-ornament corner-br"></div>
+      <span class="ornament">você está convidado</span>
+      <div class="name">Erica</div>
+      <div class="subtitle">celebra mais um ano de vida</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-item">
+        <div class="info-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+        <div>
+          <div class="info-label">Data</div>
+          <div class="info-value">Sexta-feira, 13 de junho de 2025</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+        <div>
+          <div class="info-label">Horário</div>
+          <div class="info-value">A partir das 14h00</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <div class="info-label">Local</div>
+          <div class="info-value">Av. Washington Luís, 1885<br>Santo Amaro — São Paulo, SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rsvp-section">
+      <div class="rsvp-label">Confirmação de presença</div>
+      <div class="rsvp-question">Clique abaixo e confirme<br>sua presença!</div>
+      <div>
+        <span class="deadline">
+          <i class="ti ti-alert-circle" aria-hidden="true"></i>
+          Confirme até 10 de junho
+        </span>
+      </div>
+      <a class="btn-confirm" href="https://docs.google.com/forms/d/e/1FAIpQLSeNu4dFrDnPvNAdFqE8nzdm45FEh6n7Wuic6hZRoqk9O1ZKbA/viewform?usp=publish-editor" target="_blank">
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+        Confirmar presença
+      </a>
+    </div>
+  </div>
+</div>
